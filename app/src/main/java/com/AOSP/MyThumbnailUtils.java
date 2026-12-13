@@ -57,7 +57,7 @@ public class MyThumbnailUtils {
             // Assume this is a corrupt video file.
         } finally {
             try {
-                retriever.release();
+                try { retriever.release(); } catch (Exception ignored) { }
             } catch (RuntimeException ex) {
                 // Ignore failures while cleaning up.
             }
