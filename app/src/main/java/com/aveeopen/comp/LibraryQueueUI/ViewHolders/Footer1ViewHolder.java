@@ -25,8 +25,6 @@ import com.aveeopen.comp.LibraryQueueUI.Containers.Base.IContainerData;
 import com.aveeopen.Common.UtilsUI;
 import com.aveeopen.comp.LibraryQueueUI.Containers.Base.ContainerBase;
 import com.aveeopen.R;
-import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.AdView;
 
 import java.lang.ref.WeakReference;
 
@@ -36,7 +34,7 @@ public class Footer1ViewHolder
 
     //ADS
     private static boolean adViewLastTimeLoadSuccess = false;//if we are offline/online, show ad visible/gone before its loaded, so no blinking space
-    private AdView adView;
+    private View adView; // ads removed
     private TextView textInfo, textInfoItems;
 
     public Footer1ViewHolder(Context context, ViewGroup parent) {
@@ -52,7 +50,7 @@ public class Footer1ViewHolder
         params.height = UtilsUI.getNavBarHeightIgnoreOrienCached(context);
         navBarPlaceHolder.setLayoutParams(params);
 
-        adView = (AdView) view.findViewById(R.id.adView);
+        adView = null;
 
         if (adView != null) {
 
@@ -60,20 +58,6 @@ public class Footer1ViewHolder
                 adView.setVisibility(ViewGroup.VISIBLE);
             else
                 adView.setVisibility(ViewGroup.GONE);
-
-            adView.setAdListener(new AdListener() {
-                @Override
-                public void onAdLoaded() {
-                    adView.setVisibility(ViewGroup.VISIBLE);
-                    adViewLastTimeLoadSuccess = true;
-                }
-
-                @Override
-                public void onAdFailedToLoad(int errorCode) {
-                    adView.setVisibility(ViewGroup.GONE);
-                    adViewLastTimeLoadSuccess = false;
-                }
-            });
         }
     }
 

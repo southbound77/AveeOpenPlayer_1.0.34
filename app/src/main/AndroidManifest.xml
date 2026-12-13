@@ -112,11 +112,6 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/appwidget_info" />
         </receiver>
 
-        <!--Be sure to use correct admob id in PUBLISH VERSION-->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713"/> <!--Set your AdMob App Id ; APP RESKIN -->
-
     </application>
 
 </manifest>

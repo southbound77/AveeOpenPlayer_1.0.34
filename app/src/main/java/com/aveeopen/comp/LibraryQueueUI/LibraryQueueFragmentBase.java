@@ -54,7 +54,6 @@ import com.aveeopen.comp.playback.Song.PlaylistSong;
 import com.aveeopen.comp.PlaybackQueue.IPlaylistSongContainerIdentifier;
 import com.aveeopen.ContextData;
 import com.aveeopen.Design.SortDesign;
-import com.google.android.gms.ads.AdView;
 
 import java.io.File;
 import java.util.Collection;
@@ -108,7 +107,7 @@ public class LibraryQueueFragmentBase extends Fragment implements IContainerData
     public static WeakEventR<Boolean> onUIRequestFollowCurrentValue = BaseHeaderViewHolder.onUIRequestFollowCurrentValue;
     public static WeakEvent1<ContextData> onActionChooseSortFiles = BaseHeaderViewHolder.onActionChooseSortFiles;
     public static WeakEvent1<ContextData> onActionChooseSort = BaseHeaderViewHolder.onActionChooseSort;
-    public static WeakEvent3<AdView /*adView*/, Integer /*id*/, Integer /*containerItemCount*/> onShowAdView = BaseViewHolder.onShowAdView;
+    public static WeakEvent3<View /*adView*/, Integer /*id*/, Integer /*containerItemCount*/> onShowAdView = BaseViewHolder.onShowAdView;
 
     //ContainerBase
     public static WeakEventR2<Integer /*pageIndex*/, IGeneralItemContainerIdentifier /*containerIdentifier*/, String> onRequestSearchQuery = ContainerBase.onRequestSearchQuery;

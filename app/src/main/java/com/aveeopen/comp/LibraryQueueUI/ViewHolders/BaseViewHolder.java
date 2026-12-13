@@ -21,11 +21,10 @@ import android.view.View;
 
 import com.aveeopen.comp.LibraryQueueUI.Containers.Base.IContainerData;
 import com.aveeopen.Common.Events.WeakEvent3;
-import com.google.android.gms.ads.AdView;
 
 public abstract class BaseViewHolder extends RecyclerView.ViewHolder {
 
-    public static WeakEvent3<AdView /*adView*/, Integer /*id*/, Integer /*containerItemCount*/> onShowAdView = new WeakEvent3<>();
+    public static WeakEvent3<View /*adView*/, Integer /*id*/, Integer /*containerItemCount*/> onShowAdView = new WeakEvent3<>();
 
     public BaseViewHolder(View itemView) {
         super(itemView);

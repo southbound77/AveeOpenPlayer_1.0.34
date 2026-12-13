@@ -29,8 +29,6 @@ import com.aveeopen.Common.Events.WeakEventR;
 import com.aveeopen.comp.AppPreferences.AppPreferences;
 import com.aveeopen.ContextData;
 import com.aveeopen.R;
-import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.AdView;
 
 import java.util.List;
 
@@ -45,12 +43,12 @@ public abstract class BaseHeaderViewHolder extends BaseViewHolder {
 
     private static boolean mAdViewLastTimeLoadSuccess = false;//if we are offline/online, show ad visible/gone before its loaded, so no blinking space
     //ADS
-    private AdView adView;
+    private View adView; // ads removed
 
     public BaseHeaderViewHolder(View itemView) {
         super(itemView);
 
-        adView = (AdView) itemView.findViewById(R.id.adView);
+        adView = null;
 
         if (adView != null) {
 
@@ -58,20 +56,6 @@ public abstract class BaseHeaderViewHolder extends BaseViewHolder {
                 adView.setVisibility(ViewGroup.VISIBLE);
             else
                 adView.setVisibility(ViewGroup.GONE);
-
-            adView.setAdListener(new AdListener() {
-                @Override
-                public void onAdLoaded() {
-                    adView.setVisibility(ViewGroup.VISIBLE);
-                    mAdViewLastTimeLoadSuccess = true;
-                }
-
-                @Override
-                public void onAdFailedToLoad(int errorCode) {
-                    adView.setVisibility(ViewGroup.GONE);
-                    mAdViewLastTimeLoadSuccess = false;
-                }
-            });
         }
     }
 

@@ -42,7 +42,6 @@ import com.aveeopen.comp.GlobalSearch.GlobalSearchCore;
 import com.aveeopen.comp.playback.MediaPlaybackService;
 import com.aveeopen.comp.PlaybackQueue.QueueCore;
 import com.aveeopen.comp.SleepTimer.SleepTimer;
-import com.aveeopen.Design.AdsDesign;
 import com.aveeopen.Design.PlaybackDesign;
 
 public class PlayerCore {
@@ -84,7 +83,7 @@ public class PlayerCore {
         design[8] = new PlaylistsDesign();
         design[9] = new PlayerControlsUIDesign();
         design[10] = new ContextualActionModeDesign();
-        design[12] = new AdsDesign();
+        design[12] = null; // ads removed
         design[13] = new AudioEffectsDesign();
         design[14] = new AppThemesDesign();
         design[15] = WidgetAndNotificationDesign.createInstance();
