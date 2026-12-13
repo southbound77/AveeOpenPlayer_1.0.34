@@ -4,6 +4,7 @@
 
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" /><!--Normal Permission-->
     <uses-permission android:name="android.permission.INTERNET" /><!--Normal Permission-->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/> <!--Normal Permission-->
@@ -27,6 +28,7 @@
         android:anyDensity="true"/>
 
     <application
+        android:name="com.aveeopen.CrashReporter"
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
@@ -75,6 +77,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name="com.aveeopen.CrashReporter$CrashActivity"
+            android:process=":crash"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:excludeFromRecents="true" />
         <activity
             android:name="com.aveeopen.SettingsActivity"
             android:label="@string/app_name"
