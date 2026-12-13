@@ -16,8 +16,8 @@
 
 package com.aveeopen.comp.ContextualActionBar;
 
-import android.support.annotation.DrawableRes;
-import android.support.annotation.StringRes;
+import androidx.annotation.DrawableRes;
+import androidx.annotation.StringRes;
 import android.view.View;
 
 import com.aveeopen.comp.LibraryQueueUI.ViewHolders.ContentItemViewHolder;

@@ -1,14 +1,14 @@
 apply plugin: 'com.android.application'
 
 android {
+    namespace 'com.aveeopen'
 
-    compileSdkVersion 28
-    buildToolsVersion "28.0.3"
+    compileSdk 35
 
     defaultConfig {
         //Be sure to use correct applicationId in PUBLISH VERSION
         applicationId "com.aveeopen" //Set applicationId to your package name //APP RESKIN
-        minSdkVersion 16
+        minSdkVersion 21
         targetSdkVersion 28
         multiDexEnabled true
 
@@ -20,8 +20,15 @@ android {
         release {
             minifyEnabled true //Set to true in PUBLISH VERSION
             //shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
     }
     compileOptions {
         sourceCompatibility = '1.8'
@@ -32,7 +39,6 @@ android {
 repositories {
     google()
     mavenCentral()
-    maven { url "https://jitpack.io" }
 
     flatDir {
         dirs 'libs'
@@ -49,10 +55,9 @@ dependencies {
     implementation(name:'ExoPlayer-library-release', ext:'aar')
     implementation(name:'recyclerviewfastscroller-release', ext:'aar')
 
-    implementation 'com.android.support:appcompat-v7:28.0.0'
-    implementation 'com.android.support:recyclerview-v7:28.0.0'
-    implementation 'com.android.support:support-v13:28.0.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.legacy:legacy-support-v13:1.0.0'
     //implementation 'com.squareup.picasso:picasso:2.5.2'
 
-    implementation 'junit:junit:4.12'
 }

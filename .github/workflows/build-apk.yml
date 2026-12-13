@@ -16,17 +16,12 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '8'
+          java-version: '17'
 
-      - name: Install Android SDK parts the 2019 project needs
+      - name: Install Android SDK parts
         run: |
-          # the SDK manager itself needs Java 17; the project still builds with Java 8
-          export JAVA_HOME="$JAVA_HOME_17_X64"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-28" "build-tools;28.0.3"
-
-      - name: Replace the shut-down JCenter repo with Maven Central
-        run: sed -i 's/jcenter()/mavenCentral()/g' build.gradle
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build debug APK
         run: |

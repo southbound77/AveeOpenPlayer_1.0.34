@@ -18,7 +18,7 @@ package com.aveeopen.comp.LibraryQueueUI.Containers.Base;
 
 import android.content.Context;
 import android.database.Cursor;
-import android.support.v7.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.ViewGroup;
 
 import com.aveeopen.Common.MediaStoreUtils;

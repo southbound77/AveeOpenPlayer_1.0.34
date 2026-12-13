@@ -16,8 +16,8 @@
 
 package com.aveeopen;
 
-import android.support.v4.view.MotionEventCompat;
-import android.support.v4.view.ViewPager;
+import androidx.core.view.MotionEventCompat;
+import androidx.viewpager.widget.ViewPager;
 import android.view.MotionEvent;
 
 import com.aveeopen.R;
