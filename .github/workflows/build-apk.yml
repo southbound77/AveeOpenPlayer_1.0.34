@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   push:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -34,3 +37,11 @@ jobs:
         with:
           name: avee-1.0.34-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Publish the APK as a direct download (no zip)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/*.apk AveeOpenPlayer-debug.apk
+          gh release delete latest-build --yes --cleanup-tag || true
+          gh release create latest-build AveeOpenPlayer-debug.apk --title "Latest test build" --notes "Build ${{ github.run_number }} from ${{ github.sha }}" --latest
